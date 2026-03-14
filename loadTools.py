@@ -5393,4 +5393,87 @@ class debugInfo():
 
 FreeCADGui.addCommand("debugInfo", debugInfo())
 
-	
+
+# ######################################################################################################################
+# Zimmerman - House Framing
+# ######################################################################################################################
+
+# ######################################################################################################################
+class wallFrame():
+
+	def GetResources(self):
+		return {"Pixmap"  : os.path.join(iconPath, "magicStart.png"),
+				"MenuText": QT_TRANSLATE_NOOP("wallFrame", "wallFrame, generate timber wall frame"),
+				"ToolTip" : QT_TRANSLATE_NOOP("wallFrame", "This tool generates a complete timber wall frame with sole plate, top plate, studs, and optional window opening with king studs, header, sill, and cripples."),
+				"Accel"   : "" }
+
+	def Activated(self):
+
+		import os, sys
+		import fakemodule
+
+		modulePath = sys.path
+
+		module = "wallFrame"
+
+		path = os.path.dirname(fakemodule.__file__)
+		path = os.path.join(path, "Tools")
+		path = os.path.join(path, "TimberFrame")
+
+		sys.path.append(path)
+
+		if module in sys.modules:
+			del sys.modules[module]
+
+		__import__(module, globals(), locals(), [], 0)
+
+		sys.path = modulePath
+
+		return
+
+	def IsActive(self):
+		# not needed now, maybe in the future
+		return True
+
+FreeCADGui.addCommand("wallFrame", wallFrame())
+
+
+# ######################################################################################################################
+class timberCheck():
+
+	def GetResources(self):
+		return {"Pixmap"  : os.path.join(iconPath, "magicMeasure.png"),
+				"MenuText": QT_TRANSLATE_NOOP("timberCheck", "timberCheck, Eurocode 5 beam structural check"),
+				"ToolTip" : QT_TRANSLATE_NOOP("timberCheck", "This tool checks timber beams against Eurocode 5 (EN 1995) for bending, shear, and deflection. It can also suggest beam sizes and calculate maximum spans."),
+				"Accel"   : "" }
+
+	def Activated(self):
+
+		import os, sys
+		import fakemodule
+
+		modulePath = sys.path
+
+		module = "timberCheck"
+
+		path = os.path.dirname(fakemodule.__file__)
+		path = os.path.join(path, "Tools")
+		path = os.path.join(path, "TimberFrame")
+
+		sys.path.append(path)
+
+		if module in sys.modules:
+			del sys.modules[module]
+
+		__import__(module, globals(), locals(), [], 0)
+
+		sys.path = modulePath
+
+		return
+
+	def IsActive(self):
+		# not needed now, maybe in the future
+		return True
+
+FreeCADGui.addCommand("timberCheck", timberCheck())
+

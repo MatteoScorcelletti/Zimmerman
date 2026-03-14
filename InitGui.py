@@ -102,8 +102,11 @@ class WoodworkingWorkbench (Workbench):
 		self.appendToolbar(QT_TRANSLATE_NOOP("Workbench", "Woodworking - advanced"), 
 			loadToolbar.getItems("Woodworking - advanced"))
 		
-		self.appendToolbar(QT_TRANSLATE_NOOP("Workbench", "Woodworking - code and debug"), 
+		self.appendToolbar(QT_TRANSLATE_NOOP("Workbench", "Woodworking - code and debug"),
 			loadToolbar.getItems("Woodworking - code and debug"))
+
+		self.appendToolbar(QT_TRANSLATE_NOOP("Workbench", "Zimmerman - house framing"),
+			loadToolbar.getItems("Zimmerman - house framing"))
 
 		# ################################################################################################
 		# menu

@@ -375,17 +375,97 @@ FreeCADGui.addCommand("ISSUE", ISSUE())
 
 
 # ######################################################################################################################
+class ZIMMERMAN_WALLFRAME():
+
+	def GetResources(self):
+		return {"Pixmap"  : os.path.join(iconPath, "magicStart.png"),
+				"MenuText": QT_TRANSLATE_NOOP('ZIMMERMAN_WALLFRAME', 'Zimmerman - Wall Frame Generator'),
+				"ToolTip" : QT_TRANSLATE_NOOP('ZIMMERMAN_WALLFRAME', 'Generate timber wall frame with studs, plates, and optional window opening.'),
+				"Accel"   : ""}
+
+	def Activated(self):
+
+		import os, sys
+		import fakemodule
+
+		modulePath = sys.path
+
+		module = "wallFrame"
+
+		path = os.path.dirname(fakemodule.__file__)
+		path = os.path.join(path, "Tools")
+		path = os.path.join(path, "TimberFrame")
+
+		sys.path.append(path)
+
+		if module in sys.modules:
+			del sys.modules[module]
+
+		__import__(module, globals(), locals(), [], 0)
+
+		sys.path = modulePath
+
+		return
+
+	def IsActive(self):
+		return True
+
+FreeCADGui.addCommand("ZIMMERMAN_WALLFRAME", ZIMMERMAN_WALLFRAME())
+
+
+# ######################################################################################################################
+class ZIMMERMAN_TIMBERCHECK():
+
+	def GetResources(self):
+		return {"Pixmap"  : os.path.join(iconPath, "magicMeasure.png"),
+				"MenuText": QT_TRANSLATE_NOOP('ZIMMERMAN_TIMBERCHECK', 'Zimmerman - Structure Check (Eurocode 5)'),
+				"ToolTip" : QT_TRANSLATE_NOOP('ZIMMERMAN_TIMBERCHECK', 'Check timber beams for bending, shear, and deflection per Eurocode 5.'),
+				"Accel"   : ""}
+
+	def Activated(self):
+
+		import os, sys
+		import fakemodule
+
+		modulePath = sys.path
+
+		module = "timberCheck"
+
+		path = os.path.dirname(fakemodule.__file__)
+		path = os.path.join(path, "Tools")
+		path = os.path.join(path, "TimberFrame")
+
+		sys.path.append(path)
+
+		if module in sys.modules:
+			del sys.modules[module]
+
+		__import__(module, globals(), locals(), [], 0)
+
+		sys.path = modulePath
+
+		return
+
+	def IsActive(self):
+		return True
+
+FreeCADGui.addCommand("ZIMMERMAN_TIMBERCHECK", ZIMMERMAN_TIMBERCHECK())
+
+
+# ######################################################################################################################
 def getItems():
 
 	parts = []
 
-	parts = [ 
+	parts = [
 		"DOCS",
 		"EXAMPLES",
 		"FIXTURE",
 		"TEXTURES",
 		"TRANSLATION",
-		"ISSUE"
+		"ISSUE",
+		"ZIMMERMAN_WALLFRAME",
+		"ZIMMERMAN_TIMBERCHECK"
 	]
 
 	'''

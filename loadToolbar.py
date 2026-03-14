@@ -241,5 +241,11 @@ def getItems(iType):
 			"Std_DlgMacroRecord"
 		]
 
+	if iType == "Zimmerman - house framing":
+		parts = [
+			"wallFrame",
+			"timberCheck"
+		]
+
 	# #######################################################################
 	return parts
